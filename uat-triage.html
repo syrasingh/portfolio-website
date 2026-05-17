@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UAT Triage Agent — an AI-assisted n8n system that turns messy beta feedback into prioritized product signal. Case study by Syra Singh, APM at AltaML.">
+  <title>UAT Triage Agent — Case Study · Syra Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+
+  <header class="cs-nav">
+    <nav>
+      <a class="back" href="index.html#projects">← Back to projects</a>
+      <a class="brand" href="index.html">Syra</a>
+      <div class="right"><a href="mailto:s272sing@uwaterloo.ca">say hello</a></div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="eyebrow">Case Study · AltaML · 2026</p>
+        <h1>Turning unstructured feedback into <em>prioritized product signal</em>.</h1>
+        <p class="sub">I designed and built an AI-assisted UAT triage system that helped PMs move from manually sorting feedback responses to reviewing ranked product signal — reducing triage time by 92% across multiple client projects.</p>
+
+        <div class="tags">
+          <span class="tag">AI agents</span>
+          <span class="tag">n8n</span>
+          <span class="tag">enterprise B2B</span>
+          <span class="tag">0→1</span>
+          <span class="tag">eval pipelines</span>
+        </div>
+
+        <div class="meta-line">
+          <span>📖 <b>~6 min read</b></span>
+          <span>Company · <b>AltaML</b></span>
+          <span>Role · <b>Associate PM</b></span>
+          <span>Date · <b>Jan 2026</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-band">
+      <div class="grid">
+        <div class="stat"><span class="n">92%</span><span class="l">reduction in UAT review &amp; prioritization time</span></div>
+        <div class="stat"><span class="n">600+</span><span class="l"> responses scored automatically</span></div>
+        <div class="stat"><span class="n">5+</span><span class="l">client projects the system now scales across</span></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Context</p>
+        <h2>The product we were testing was an <em>AI agent for digital ad operations.</em></h2>
+
+        <p>At AltaML, I worked on a Meta Ads automation agent built for digital marketing teams. The agent took an advertisement campaign plan (a spreadsheet with details on target audiences, budget, assets, placements, and optimization) from a digital marketing agency and converted it directly into ads inside Meta’s platform.</p>
+
+        <p>The product also helped teams evaluate campaign performance after launch by looking at signals like reach, views, and campaign success. From there, it could recommend optimization actions such as reallocating budget, pausing underperforming ads, or adjusting campaign strategy.</p>
+
+        <p>Because the agent touched high-impact workflows — campaign setup, publishing, performance review, and budget decisions — testing could not just be a final QA checkbox. We needed to understand where users got blocked, where the agent created incorrect outputs, and where the workflow felt confusing before scaling the product more broadly.</p>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Why UAT mattered</p>
+        <h2>UAT is where product assumptions meet <em>real user behaviour.</em></h2>
+
+        <p>User Acceptance Testing, or UAT, is the stage where real users test whether a product works in the context of their actual workflows. It is different from internal QA because the goal is to understand whether the product is usable, trustworthy, and valuable in the environment it was built for rather than just testing for bugs.</p>
+
+        <p>For an AI agent, this feedback loop was especially important. A technically successful output could still fail the user if it was hard to understand, required too much manual cleanup, or made an optimization suggestion the team did not trust.</p>
+
+        <p>That made UAT feedback one of the most important inputs into the product lifecycle. It helped us decide what needed to be fixed immediately, what patterns were emerging across users, and what gaps should influence the roadmap before broader rollout.</p>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">The problem</p>
+        <h2>Product feedback was scaling faster than teams could <em>process it</em>.</h2>
+
+        <p>During the staged rollout, we were collecting large volumes of feedback (600+ feedback submissions) on just the Meta ads agent. There was a ton of good feedback. But, the problem was extracting usable decisions from the messy, inconsistent feedback. And, quickly enough to keep product iteration moving.</p>
+
+        <p>PMs were spending hours each week manually reading submissions, identifying duplicates, interpreting vague or insufficient comments, prioritizing issues, and routing work to engineering. Every reviewer had slightly different judgment calls, which meant prioritization quality varied depending on who was triaging that day.</p>
+
+        <p>The operational cost became more obvious as beta velocity increased. Critical issues could sit buried inside low-quality submissions for hours, duplicate reports distorted prioritization discussions, and roadmap conversations slowed because teams were still trying to agree on what the feedback actually meant.</p>
+
+        <p><b>After seeing the same workflow break across multiple client projects, I realized this wasn’t a Meta ads agent specific process issue — it was a product infrastructure issue.</b></p>
+      </section>
+
+      <div class="pullquote">
+        The bottleneck wasn’t collecting feedback. It was turning large amounts of ambiguous feedback into trusted product decisions fast enough to keep shipping.
+      </div>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Approach</p>
+        <h2>Discovery first, then <em>design around the decision-making workflow.</em></h2>
+
+        <p>Before building anything, I interviewed PMs across multiple client engagements to understand where the triage workflow was actually breaking down. I wanted to separate “AI sounds useful here” from the real operational bottleneck.</p>
+
+        <p>The pattern became clear quickly: PMs were generally aligned on how to prioritize issues once signal was clear. The expensive part was everything before that: reading vague submissions, identifying duplicates, extracting themes, and determining which items were even worth discussing.</p>
+
+        <p>To better understand the workflow, I mapped the end-to-end feedback lifecycle in Lucidchart. This helped surface key operational gaps, including inconsistent prioritization logic, duplicate issue fragmentation, unclear escalation paths, and the amount of manual effort spent preparing feedback before PM review.</p>
+
+        <p>From there, I translated those pain points into system requirements and designed the architecture for the automation itself. Instead of trying to automate product judgment, I focused on reducing the operational overhead around it.</p>
+
+        <p>I intentionally avoided fully autonomous prioritization. PM trust mattered more than automation coverage, so ambiguous submissions were escalated for human review instead of silently classified with high confidence.</p>
+
+        <p>I chose to build the system in <b>n8n</b> rather than custom infrastructure for three reasons: PM teams could fork workflows without engineering support, integrations already existed across our intake stack, and scoring logic could evolve quickly as different client teams calibrated priorities differently.</p>
+
+        <div class="process">
+          <div class="step">
+            <div class="n">01 · Discovery</div>
+            <h4>Identify operational bottlenecks</h4>
+            <p>Interviewed PMs across multiple projects and mapped the full UAT feedback lifecycle to identify friction points, workflow gaps, and repeated manual tasks.</p>
+          </div>
+
+          <div class="step">
+            <div class="n">02 · System Design</div>
+            <h4>Define the automation architecture</h4>
+            <p>Translated workflow pain points into system requirements and designed the end-to-end n8n pipeline, including classification, enrichment, scoring, duplicate handling, and routing logic.</p>
+          </div>
+
+          <div class="step">
+            <div class="n">03 · Feedback Intelligence</div>
+            <h4>Turn messy feedback into ranked signal</h4>
+            <p>Built the n8n automation that classified submissions, escalated ambiguous cases, clustered duplicates, and ranked issues based on severity, reach, effort, and frequency.</p>
+          </div>
+
+          <div class="step">
+            <div class="n">04 · Scale</div>
+            <h4>Make the workflow reusable</h4>
+            <p>Designed the system so PM teams could duplicate and recalibrate workflows independently across projects without requiring engineering support.</p>
+          </div>
+        </div>
+
+        <figure class="case-image">
+          <button type="button" class="case-image-open" aria-haspopup="dialog" aria-controls="n8n-lightbox" aria-label="View full-size n8n workflow screenshot">
+            <img src="Assets/n8n%20automation.png" alt="Screenshot of the n8n UAT feedback triage automation workflow" loading="lazy" decoding="async">
+          </button>
+          <p class="case-image-hint">Click the diagram to open it full size — then zoom in to read each node.</p>
+          <figcaption>The final n8n workflow connected Freshservice intake, Gemini classification, feedback enhancement, scoring, duplicate handling, and routing into one reusable PM triage pipeline.</figcaption>
+        </figure>
+
+        <dialog class="image-lightbox" id="n8n-lightbox" aria-label="n8n workflow — full size">
+          <div class="image-lightbox-panel">
+            <div class="image-lightbox-toolbar" role="toolbar" aria-label="Image zoom controls">
+              <button type="button" class="image-lightbox-btn" data-zoom="out" aria-label="Zoom out">−</button>
+              <span class="image-lightbox-level" data-zoom-level aria-live="polite">100%</span>
+              <button type="button" class="image-lightbox-btn" data-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" class="image-lightbox-close image-lightbox-btn" aria-label="Close full-size view">×</button>
+            </div>
+            <div class="image-lightbox-viewport" tabindex="0">
+              <img class="image-lightbox-img" src="Assets/n8n%20automation.png" alt="Screenshot of the n8n UAT feedback triage automation workflow">
+            </div>
+            <p class="image-lightbox-hint">Use +/− or scroll to zoom · drag to pan when zoomed in · double-click the image to toggle zoom</p>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Key decisions</p>
+        <h2>The judgment calls <em>that actually shipped this.</em></h2>
+
+        <div class="decisions">
+          <div class="decision">
+            <h4>Structured scoring over AI summaries.</h4>
+            <p>Early on, I realized free-text summaries created more reading, not less. PMs didn’t need prettier feedback. A consistent way to rank competing issues was more important. I designed a weighted scoring rubric around severity, reach, effort, and frequency so the output supported prioritization decisions directly.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Optimize for trust, not maximum automation.</h4>
+            <p>One of the biggest risks was the system confidently misclassifying ambiguous feedback. I introduced confidence-based escalation rules and an “insufficient” state so unclear submissions stayed human-reviewed instead of silently routed incorrectly.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Design for operational reuse, not one-off automation.</h4>
+            <p>Each client team prioritized issues differently, so I built a reusable workflow architecture that PMs could duplicate and recalibrate without engineering support. This ensured the automation was actually a scalable feedback operations tool.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Tradeoffs &amp; constraints</p>
+        <h2>The messy parts <em>that shaped the system.</em></h2>
+
+        <p>One of the hardest parts of the project was balancing automation coverage with reliability. Vague feedback often lacked enough detail to classify confidently, but aggressively “enhancing” submissions risked introducing invented context or overconfident prioritization.</p>
+
+        <p>I added strict prompt constraints and a fallback “insufficient” state because preserving feedback fidelity mattered more than maximizing automation rates. In practice, this meant intentionally accepting some manual review in exchange for higher PM trust in the outputs.</p>
+
+        <p>Another challenge was duplicate clustering. Different testers often described the same workflow issue in completely different language, which made simple keyword matching unreliable. I ended up using semantic comparison logic paired with feature-area constraints to reduce false duplicate grouping.</p>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Impact</p>
+        <h2>How it <em>landed.</em></h2>
+
+        <p>The biggest shift was how PMs interacted with feedback entirely. Instead of spending hours manually parsing submissions, teams moved toward reviewing ranked product signal and discussing prioritization decisions earlier in the cycle.</p>
+
+        <p>The workflow became especially valuable during high-volume testing periods where duplicate issues and vague feedback previously slowed iteration speed and roadmap alignment discussions.</p>
+
+        <div class="outcomes">
+          <div class="outcome"><span class="big">92%</span><span class="small">cut in UAT review &amp; prioritization time per PM</span></div>
+          <div class="outcome"><span class="big">600+</span><span class="small">unstructured responses scored automatically</span></div>
+          <div class="outcome"><span class="big">10+</span><span class="small">workflow scenarios covered in synthetic eval testing</span></div>
+        </div>
+
+        <p style="margin-top:1.4rem;">On the Meta Ads agent specifically, I also synthesized 150+ telemetry logs alongside the UAT signal. Together, the two data sources helped identify system gaps, re-prioritize the roadmap, and strengthen launch readiness before broader rollout.</p>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">After launch</p>
+        <h2>What changed <em>beyond the metrics.</em></h2>
+
+        <ul>
+          <li><b>PM reviews shifted from categorization to prioritization.</b> Teams spent less time interpreting feedback and more time discussing tradeoffs and roadmap impact.</li>
+          <li><b>Recurring workflow friction became easier to identify.</b> Semantic duplicate clustering surfaced patterns that were previously hidden across fragmented submissions.</li>
+          <li><b>Feedback quality improved over time.</b> As testers saw which submissions they got notified for follow ups on, the quality and consistency of incoming feedback increased naturally.</li>
+          <li><b>The workflow became reusable infrastructure.</b> Other client teams could adapt the system for their own UAT pipelines rather than rebuilding triage processes from scratch.</li>
+        </ul>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Reflection</p>
+        <h2>Key learnings from building <em>AI-assisted product infrastructure.</em></h2>
+
+        <div class="decisions">
+          <div class="decision">
+            <h4>The hardest problems weren’t technical.</h4>
+            <p>Going into the project, I assumed most of the complexity would come from the LLM workflows themselves. In reality, the harder challenge was defining what “high-signal feedback” actually meant across different PMs and client teams. A large part of the project became aligning on prioritization logic, escalation paths, and what level of uncertainty teams were comfortable automating.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Trust matters more than automation coverage.</h4>
+            <p>One of the biggest mindset shifts for me was realizing that a partially automated workflow people trust is far more valuable than a fully autonomous workflow people constantly second guess. That changed how I approached edge cases, confidence thresholds, and human review throughout the system.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Operational workflows are product experiences too.</h4>
+            <p>Before this project, I mostly thought about user experience in the context of customer-facing interfaces. This project pushed me to think more deeply about internal operational systems — how PMs consume information, how teams make prioritization decisions, and how workflow design directly affects product velocity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Personal growth</p>
+        <h2>What I’ll carry into <em>future product work.</em></h2>
+
+        <div class="decisions">
+          <div class="decision">
+            <h4>Spend more time understanding the workflow before building.</h4>
+            <p>The workflow mapping and discovery phase ended up being one of the most valuable parts of the project. Taking the time to understand how PMs actually triaged feedback made the final system significantly more aligned with how teams operated in practice.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Good PM work is often infrastructure work.</h4>
+            <p>This project changed how I think about product management. Some of the highest-leverage work is improving the systems teams use to learn, prioritize, and make decisions faster.</p>
+          </div>
+
+          <div class="decision">
+            <h4>AI systems need operational guardrails.</h4>
+            <p>Working on this project made me much more thoughtful about how AI systems should behave in production workflows. Designing fallback states, escalation paths, and evaluation coverage became just as important as the model outputs themselves.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="cs-footer">
+      <div class="wrap">
+        <h2>Want the <em>full breakdown?</em></h2>
+        <p style="max-width: 50ch; margin: 0 auto 1.5rem;">Happy to walk through the scoring architecture, evaluation design, or the product decisions behind the workflow. Also interested in how other teams are approaching implementing AI tools in product management tasks</p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:s272sing@uwaterloo.ca">Message me</a>
+          <a class="btn" href="index.html#projects">Back to projects</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© Syra Singh, <b>2026</b></span>
+      <span>Hand-written in HTML.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.body.classList.add('has-js');
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.cs-section, .stat-band, .pullquote, .cs-footer').forEach(el => {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+
+    (function initImageLightbox() {
+      const openBtn = document.querySelector('.case-image-open');
+      const dialog = document.getElementById('n8n-lightbox');
+      if (!openBtn || !dialog) return;
+
+      const viewport = dialog.querySelector('.image-lightbox-viewport');
+      const img = dialog.querySelector('.image-lightbox-img');
+      const levelEl = dialog.querySelector('[data-zoom-level]');
+      const btnIn = dialog.querySelector('[data-zoom="in"]');
+      const btnOut = dialog.querySelector('[data-zoom="out"]');
+      const btnClose = dialog.querySelector('.image-lightbox-close');
+
+      const MIN = 1;
+      const MAX = 3;
+      const STEP = 0.25;
+      let zoom = 1;
+      let fitWidth = 0;
+
+      function measureFit() {
+        const pad = 64;
+        const maxW = Math.min(window.innerWidth - pad, 1200);
+        const maxH = window.innerHeight * 0.62;
+        if (!img.naturalWidth) return maxW;
+        const ratio = img.naturalHeight / img.naturalWidth;
+        let w = Math.min(img.naturalWidth, maxW);
+        if (w * ratio > maxH) w = maxH / ratio;
+        return w;
+      }
+
+      function applyZoom() {
+        if (!fitWidth) fitWidth = measureFit();
+        img.style.width = `${fitWidth * zoom}px`;
+        if (levelEl) levelEl.textContent = `${Math.round(zoom * 100)}%`;
+        if (btnOut) btnOut.disabled = zoom <= MIN;
+        if (btnIn) btnIn.disabled = zoom >= MAX;
+        viewport?.classList.toggle('is-zoomed', zoom > 1);
+      }
+
+      function setZoom(next) {
+        const clamped = Math.min(MAX, Math.max(MIN, Math.round(next * 100) / 100));
+        if (clamped === zoom) return;
+        zoom = clamped;
+        applyZoom();
+      }
+
+      function resetZoom() {
+        zoom = 1;
+        fitWidth = 0;
+        applyZoom();
+        if (viewport) {
+          viewport.scrollLeft = 0;
+          viewport.scrollTop = 0;
+        }
+      }
+
+      function openLightbox() {
+        dialog.showModal();
+        const onReady = () => resetZoom();
+        if (img.complete) onReady();
+        else img.addEventListener('load', onReady, { once: true });
+      }
+
+      openBtn.addEventListener('click', openLightbox);
+      btnClose?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', resetZoom);
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      btnIn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(zoom + STEP);
+      });
+      btnOut?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(zoom - STEP);
+      });
+
+      viewport?.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        setZoom(zoom + (e.deltaY < 0 ? STEP : -STEP));
+      }, { passive: false });
+
+      img?.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        setZoom(zoom > 1 ? MIN : 2);
+      });
+
+      let pinchStart = 0;
+      viewport?.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) pinchStart = zoom;
+      }, { passive: true });
+      viewport?.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 2 || !pinchStart) return;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        if (!viewport.dataset.pinchBase) {
+          viewport.dataset.pinchBase = String(dist);
+          viewport.dataset.pinchZoom = String(zoom);
+          return;
+        }
+        const base = Number(viewport.dataset.pinchBase);
+        const baseZoom = Number(viewport.dataset.pinchZoom);
+        if (base > 0) setZoom(baseZoom * (dist / base));
+      }, { passive: true });
+      viewport?.addEventListener('touchend', () => {
+        delete viewport.dataset.pinchBase;
+        delete viewport.dataset.pinchZoom;
+        pinchStart = 0;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!dialog.open) return;
+        fitWidth = 0;
+        applyZoom();
+      });
+    })();
+  </script>
+
+</body>
+</html>

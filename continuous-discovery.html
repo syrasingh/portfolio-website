@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Continuous Exploration Playbook — I built a playbook at Tangerine to give product teams a shared definition of discovery, a clear framework, and a path to the research resources that already existed. Case study by Syra Singh.">
+  <title>Continuous Exploration Playbook — Case Study · Syra Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+  <style>
+    /* Page-scoped override: full-width stacked boxes for "What I did" only.
+       Does not affect .process on any other case study page. */
+    .process--vertical {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.75rem !important;
+    }
+    .process--vertical .step {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.4rem !important;
+      width: 100% !important;
+      border-radius: 6px !important;
+      border: 1px solid var(--line) !important;
+      background: var(--bg) !important;
+      padding: 1.4rem !important;
+    }
+    .process--vertical .step .n {
+      font-size: 0.72rem;
+      margin-bottom: 0.2rem;
+    }
+    .process--vertical .step h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+    .process--vertical .step p {
+      font-size: 0.96rem;
+      max-width: 100%;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cs-nav">
+    <nav>
+      <a class="back" href="index.html#projects">← Back to projects</a>
+      <a class="brand" href="index.html">Syra</a>
+      <div class="right"><a href="mailto:s272sing@uwaterloo.ca">say hello</a></div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="eyebrow">Case Study · Tangerine · 2025</p>
+        <h1>Building the discovery playbook <em>I wished existed.</em></h1>
+        <p class="sub">Product teams at Tangerine wanted to better define their process for continuous exploration, but there was no shared definition of what it meant, who owned it, or where to even start. I researched, interviewed, and built the playbook that answered those questions.</p>
+        <div class="tags">
+          <span class="tag">Discovery</span>
+          <span class="tag">Enablement</span>
+          <span class="tag">Consumer fintech</span>
+          <span class="tag">CX analytics</span>
+          <span class="tag">Internal product</span>
+        </div>
+        <div class="meta-line">
+          <span>📖 <b>~5 min read</b></span>
+          <span>Company · <b>Tangerine</b></span>
+          <span>Role · <b>Product Manager</b></span>
+          <span>Date · <b>Jul 2025</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-band">
+      <div class="grid">
+        <div class="stat"><span class="n">64%</span><span class="l">lift in continuous discovery adoption</span></div>
+        <div class="stat"><span class="n">72+</span><span class="l">PMs and POs reached at the Lunch &amp; Learn</span></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">The problem</p>
+        <h2>Everyone used the word "discovery." <em>Nobody meant the same thing.</em></h2>
+        <p>Continuous discovery was a term people at Tangerine used a lot. But when you actually asked what it meant, you got different answers depending on who you asked.</p>
+        <p>There was no shared definition of what continuous exploration was, or what it was supposed to look like in practice. The bigger question was who owned it. Was it the PMs? The POs? Service designers? Leadership? And even if you wanted to do it, where would you start? Which teams could you tap into for research? What data existed? Who should you be collaborating with?</p>
+        <p>The information and the people were all there. Strategic Insights, Digital Analytics, and Service Design teams each had valuable research capabilities and data. But product teams had no clear path to any of it. Discovery ended up being something people intended to do rather than something that actually ran consistently.</p>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Why it matters</p>
+        <h2>Where continuous exploration lives <em>in the product lifecycle.</em></h2>
+        <p>Design thinking is usually taught as a linear sequence: Empathize, Define, Ideate, Prototype, Test. In practice, product teams skip straight to Ideate or Prototype because the Empathize and Define stages feel slow, expensive, or unclear who's responsible for them.</p>
+        <p>Continuous exploration is what makes the first two stages actually happen on a regular cadence, not just at project kickoff. It sits at the front of the loop, feeding every downstream decision with real customer signal. When it's missing, teams build based on assumptions.</p>
+
+        <!-- Design Thinking + Continuous Exploration Diagram -->
+        <div class="diagram-wrap" style="margin: 2.5rem 0;">
+          <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:760px;display:block;margin:0 auto;" aria-label="Diagram showing continuous exploration anchoring the Empathize and Define stages of the design thinking framework">
+            <defs>
+              <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#aaa"/>
+              </marker>
+              <marker id="arr-orange" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#E07B4A"/>
+              </marker>
+            </defs>
+
+            <!-- Background stages row -->
+            <!-- Empathize -->
+            <rect x="10" y="60" width="126" height="160" rx="10" fill="#FDF3EC" stroke="#E07B4A" stroke-width="2"/>
+            <text x="73" y="92" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#E07B4A" text-transform="uppercase">EMPATHIZE</text>
+            <text x="73" y="112" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#555" dy="0">Understand real</text>
+            <text x="73" y="128" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#555">user needs through</text>
+            <text x="73" y="144" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#555">research &amp; signal</text>
+            <text x="73" y="168" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#E07B4A">↑ Continuous</text>
+            <text x="73" y="182" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#E07B4A">Exploration lives here</text>
+
+            <!-- Arrow 1 -->
+            <line x1="138" y1="140" x2="158" y2="140" stroke="#aaa" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Define -->
+            <rect x="160" y="60" width="116" height="160" rx="10" fill="#FDF3EC" stroke="#E07B4A" stroke-width="2"/>
+            <text x="218" y="92" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#E07B4A">DEFINE</text>
+            <text x="218" y="112" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#555">Frame the right</text>
+            <text x="218" y="128" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#555">problem using</text>
+            <text x="218" y="144" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#555">what you learned</text>
+            <text x="218" y="168" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#E07B4A">↑ Continuous</text>
+            <text x="218" y="182" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#E07B4A">Exploration lives here</text>
+
+            <!-- Arrow 2 -->
+            <line x1="278" y1="140" x2="298" y2="140" stroke="#aaa" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Ideate -->
+            <rect x="300" y="60" width="116" height="160" rx="10" fill="#F5F5F3" stroke="#ccc" stroke-width="1.5"/>
+            <text x="358" y="92" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#888">IDEATE</text>
+            <text x="358" y="112" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">Generate possible</text>
+            <text x="358" y="128" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">solutions to the</text>
+            <text x="358" y="144" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">defined problem</text>
+
+            <!-- Arrow 3 -->
+            <line x1="418" y1="140" x2="438" y2="140" stroke="#aaa" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Prototype -->
+            <rect x="440" y="60" width="116" height="160" rx="10" fill="#F5F5F3" stroke="#ccc" stroke-width="1.5"/>
+            <text x="498" y="92" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#888">PROTOTYPE</text>
+            <text x="498" y="112" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">Build low-fidelity</text>
+            <text x="498" y="128" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">versions to test</text>
+            <text x="498" y="144" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">your ideas quickly</text>
+
+            <!-- Arrow 4 -->
+            <line x1="558" y1="140" x2="578" y2="140" stroke="#aaa" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Test -->
+            <rect x="580" y="60" width="116" height="160" rx="10" fill="#F5F5F3" stroke="#ccc" stroke-width="1.5"/>
+            <text x="638" y="92" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" font-weight="600" letter-spacing="0.08em" fill="#888">TEST</text>
+            <text x="638" y="112" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">Validate with real</text>
+            <text x="638" y="128" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">users and refine</text>
+            <text x="638" y="144" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" fill="#999">based on feedback</text>
+
+            <!-- Feedback loop arrow back -->
+            <path d="M696,240 Q728,270 728,300 Q728,320 400,320 Q72,320 72,300 Q72,270 10,240" stroke="#E07B4A" stroke-width="1.5" stroke-dasharray="5,4" fill="none" marker-end="url(#arr-orange)"/>
+            <text x="380" y="315" text-anchor="middle" font-family="Geist, sans-serif" font-size="10" fill="#E07B4A" letter-spacing="0.05em">insights loop back to inform the next cycle</text>
+
+            <!-- Label: Design Thinking Framework -->
+            <text x="380" y="30" text-anchor="middle" font-family="Geist, sans-serif" font-size="11" font-weight="500" letter-spacing="0.1em" fill="#bbb">DESIGN THINKING FRAMEWORK</text>
+          </svg>
+
+          <p style="font-size:12px;color:#aaa;text-align:center;margin-top:0.75rem;font-family:Geist,sans-serif;">Continuous exploration anchors the front two stages and feeds back into each cycle, keeping the whole loop grounded in current customer reality.</p>
+        </div>
+
+        <p>Without continuous exploration running consistently, the Empathize and Define stages happen once at the start of a project. And then teams coast on those assumptions for months. The playbook was designed to fix that by making the front of the loop a repeating habit, not a one-time event.</p>
+      </section>
+
+      <div class="pullquote">
+        The data existed. The intent was there. What was missing was a clear path to both.
+      </div>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">What I did</p>
+        <h2>Research, interviews, framework, playbook, <em>then teach it.</em></h2>
+        <p>The project came together in a few distinct phases.</p>
+
+        <div class="process process--vertical">
+          <div class="step">
+            <div class="n">01 · Research</div>
+            <h4>Industry best practices first</h4>
+            <p>I started by going broad: reading up on industry best practices for continuous discovery and customer research, and getting a clear picture of what the PM community generally considers good exploration practice. This gave me a foundation and a vocabulary and frameworks before I started any internal conversations.</p>
+          </div>
+          <div class="step">
+            <div class="n">02 · Interview</div>
+            <h4>Three research teams, separately</h4>
+            <p>I then set up conversations with Strategic Insights, Digital Analytics, and Service Design teams. For each team, I wanted to understand what data they were collecting, how they collected it, where it lived, and how product teams could realistically access and use it. A lot of this information essential to continuous exploration existed internally but was scattered and not visible to the people who needed it most.</p>
+          </div>
+          <div class="step">
+            <div class="n">03 · Collaborate</div>
+            <h4>Opportunity mapping with an agile consultant</h4>
+            <p>To make sense of everything I'd gathered, I worked with Tangerine's agile consultant to build out an opportunity mapping framework. This gave the playbook a concrete structure that connected customer signal to backlog decisions in a way teams could follow and repeat.</p>
+          </div>
+          <div class="step">
+            <div class="n">04 · Build</div>
+            <h4>The actual playbook</h4>
+            <p>With the research done and the framework in place, I built the playbook. It defined continuous exploration in plain terms, laid out when and why product teams should be doing it, and made clear which teams to go to, what those teams could offer, and where to find everything. That last part turned out to be just as valuable as the framework itself.</p>
+          </div>
+        </div>
+
+        <p>The playbook mapped out four phases of the lifecycle:</p>
+
+        <div class="process">
+          <div class="step"><div class="n">Listen</div><h4>Weekly signal intake</h4><p>Establish a regular intake of signal from CX surveys, support data, analytics, and research — all feeding into one consistent review cadence.</p></div>
+          <div class="step"><div class="n">Map</div><h4>Opportunity mapping</h4><p>Convert raw signal into ranked opportunities, every one tied to a real customer outcome. If it can't be traced back to signal, it doesn't belong on the map.</p></div>
+          <div class="step"><div class="n">Test</div><h4>Smallest possible bet</h4><p>Identify the cheapest experiment that would confirm or challenge each opportunity. Bias toward learning fast.</p></div>
+          <div class="step"><div class="n">Decide</div><h4>Backlog with evidence</h4><p>Sprint planning starts from the opportunity map. If it isn't grounded in customer signal, it doesn't get committed.</p></div>
+        </div>
+
+        <div class="decision" style="margin-top: 2rem;">
+          <h4>Workshop sessions and the Lunch &amp; Learn</h4>
+          <p>The playbook launched through a Lunch &amp; Learn called <em>Secrets to Effective Product Research</em>, presented to over 72 PMs, POs, and other professionals at Tangerine. Rather than walking through slides about discovery in the abstract, I introduced the three research teams, explained what each one could offer, and showed exactly where to find their resources. Workshop sessions gave teams a chance to work through the framework with their own projects.</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Key decisions</p>
+        <h2>What made <em>this one</em> actually stick.</h2>
+
+        <div class="decisions">
+          <div class="decision">
+            <h4>Clarity over comprehensiveness.</h4>
+            <p>The goal was never to build an exhaustive document. It was to answer the questions that were actually blocking people: What is this? Who does it? Who do I talk to? Where do I go? Keeping that focus made the playbook something people could act on.</p>
+          </div>
+          <div class="decision">
+            <h4>Going to the source.</h4>
+            <p>Spending real time with each of the three research teams before writing anything meant the playbook reflected how things actually worked at Tangerine. It also meant those teams understood what the playbook was trying to do, which made them natural advocates for it.</p>
+          </div>
+          <div class="decision">
+            <h4>Workshop, not a memo.</h4>
+            <p>Distributing a document and hoping people read it would not have gotten the same result. Running a live session where people could see the resources, ask questions, and connect the framework to their own work made the difference. Adoption came from people seeing the workflow run, not reading about it.</p>
+          </div>
+          <div class="decision">
+            <h4>Anchored to Tangerine's actual tools and data.</h4>
+            <p>The playbook named the specific internal dashboards, research artifacts, and team contacts PMs needed. All resources + tools + contacts were centralized in one location.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Impact</p>
+        <h2>How it <em>landed.</em></h2>
+        <p>Adoption of continuous discovery practices went up 64% across the teams I worked with. The 72+ people who attended the Lunch &amp; Learn left with a clearer picture of what resources were available to them and how to use them.</p>
+        <p>The less quantifiable shift was in how teams talked about their backlogs. Conversations that used to be about which feature to build next started becoming conversations about which customer problem to prioritize. That change in framing is what continuous discovery is actually supposed to produce.</p>
+
+        <div class="outcomes">
+          <div class="outcome"><span class="big">64%</span><span class="small">adoption lift in continuous discovery practices</span></div>
+          <div class="outcome"><span class="big">72+</span><span class="small">product professionals reached at the Lunch &amp; Learn</span></div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Learnings</p>
+        <h2>What I took away.</h2>
+        <p>The hardest part of this project was not building the framework. It was figuring out that the framework alone would not be enough. People needed to know the what, the who, and the where, and they needed to see it all in one place before any of it became usable.</p>
+        <ul>
+          <li><b>Frameworks are products.</b> Just shipping the artifact doesn't result in any real adoption. You get adoption by co-creating with the people who have to use it, marketing, truly showing how it provides value, and then teaching it in person.</li>
+          <li><b>Specificity beats elegance.</b> A 90% solution mapped to your team's actual tools beats a 100% solution mapped to a generic textbook.</li>
+          <li><b>Cross-functional research builds cross-functional buy-in.</b> Coordinating with three separate teams before launch created a built-in network of advocates who understood and believed in the output.</li>
+          <li><b>Internal tools fail when they assume people already know how to navigate the org.</b> The most useful thing this playbook did was remove that assumption.</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <section class="cs-footer">
+      <div class="wrap">
+        <h2>Thanks for reading</h2>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:s272sing@uwaterloo.ca">Message me</a>
+          <a class="btn" href="index.html#projects">Back to projects</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© Syra Singh, <b>2026</b></span>
+    </div>
+  </footer>
+
+  <script>
+    document.body.classList.add('has-js');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.cs-section, .stat-band, .pullquote, .cs-footer').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  </script>
+
+</body>
+</html>

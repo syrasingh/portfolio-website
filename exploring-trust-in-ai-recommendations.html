@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book Buddy — I built a retrieval-grounded AI recommendation experience to explore how RAG, structured outputs, and explainability can make LLM recommendations more trustworthy. Case study by Syra Singh.">
+  <title>Book Buddy — Case Study · Syra Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="case-study.css">
+  <style>
+    .process--vertical {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.75rem !important;
+    }
+    .process--vertical .step {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.4rem !important;
+      width: 100% !important;
+      border-radius: 6px !important;
+      border: 1px solid var(--line) !important;
+      background: var(--bg) !important;
+      padding: 1.4rem !important;
+    }
+    .process--vertical .step .n {
+      font-size: 0.72rem;
+      margin-bottom: 0.2rem;
+    }
+    .process--vertical .step h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+    .process--vertical .step p {
+      font-size: 0.96rem;
+      max-width: 100%;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="cs-nav">
+    <nav>
+      <a class="back" href="index.html#projects">← Back to projects</a>
+      <a class="brand" href="index.html">Syra</a>
+      <div class="right"><a href="mailto:s272sing@uwaterloo.ca">say hello</a></div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="cs-hero">
+      <div class="wrap">
+        <p class="eyebrow">Case Study · AI Side Project · 2026</p>
+        <h1>Building an AI recommender that <em>doesn't just make things up.</em></h1>
+        <p class="sub">Book Buddy is a retrieval-grounded reading recommendation app that uses RAG over real book data to generate personalized, explainable book lists based on genre, mood, pace, length, and tropes.</p>
+
+        <div class="tags">
+          <span class="tag">RAG</span>
+          <span class="tag">LLM products</span>
+          <span class="tag">Recommendation UX</span>
+          <span class="tag">Vector search</span>
+          <span class="tag">Streamlit</span>
+        </div>
+
+        <div class="meta-line">
+          <span>📖 <b>~5 min read</b></span>
+          <span>Type · <b>AI side project</b></span>
+          <span>Role · <b>Builder / Product thinker</b></span>
+          <span>Date · <b>2026</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-band">
+      <div class="grid">
+        <div class="stat"><span class="n">5</span><span class="l">structured recommendations per query</span></div>
+        <div class="stat"><span class="n">RAG</span><span class="l">architecture to ground outputs in real book data</span></div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">The problem</p>
+        <h2>AI recommendations are easy to generate. <em>Harder to trust.</em></h2>
+        <p>Most LLM recommendation experiences feel impressive at first. You describe what you want, the model gives you a polished list, and everything looks useful on the surface.</p>
+        <p>But when I started testing simple prompt-based book recommendations, the issues showed up quickly: recommendations became generic, repetitive, disconnected from the user’s actual preferences, or in some cases, completely made up.</p>
+        <p>The core product question became: how do you make AI recommendations feel personal without letting the model rely entirely on its own memory?</p>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">The idea</p>
+        <h2>Ground the model first. <em>Generate second.</em></h2>
+        <p>I built Book Buddy to explore how retrieval-augmented generation could make recommendations more reliable. Instead of asking an LLM to freely recommend books, the app first retrieves relevant book summaries and descriptions from a local vectorstore, then uses that retrieved context to generate the final reading list.</p>
+        <p>The goal was not just to build a book recommender. It was to understand how grounding, structure, and explainability can make AI-generated recommendations feel more useful and trustworthy.</p>
+
+        <div class="process">
+          <div class="step">
+            <div class="n">01</div>
+            <h4>Collect</h4>
+            <p>Scrape real book titles and descriptions from Goodreads pages.</p>
+          </div>
+          <div class="step">
+            <div class="n">02</div>
+            <h4>Embed</h4>
+            <p>Convert book content into vector embeddings for semantic search.</p>
+          </div>
+          <div class="step">
+            <div class="n">03</div>
+            <h4>Retrieve</h4>
+            <p>Use FAISS to find book content that matches the user’s preferences.</p>
+          </div>
+          <div class="step">
+            <div class="n">04</div>
+            <h4>Generate</h4>
+            <p>Use the LLM to create a structured, grounded reading list.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="pullquote">
+        The interesting part was not “Can an LLM recommend books?” It was “Can the system explain why those recommendations are worth trusting?”
+      </div>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">What I built</p>
+        <h2>A simple RAG pipeline with a product layer on top.</h2>
+        <p>The system separates the data pipeline, retrieval logic, LLM generation, and frontend into distinct parts. This made the app easier to reason about, test, and improve.</p>
+
+        <div class="process process--vertical">
+          <div class="step">
+            <div class="n">01 · Data prep</div>
+            <h4>Scraping real book data</h4>
+            <p>I scraped selected Goodreads pages to collect real book titles and descriptions. This gave the system a grounded dataset to retrieve from instead of depending on the model to invent recommendations from memory.</p>
+          </div>
+
+          <div class="step">
+            <div class="n">02 · Vectorstore</div>
+            <h4>Embedding and storing book content</h4>
+            <p>The book content is chunked, embedded using OpenAI embeddings, and stored locally in a FAISS vectorstore. This lets the app search by meaning, not just exact keywords.</p>
+          </div>
+
+          <div class="step">
+            <div class="n">03 · Retrieval + generation</div>
+            <h4>Generating recommendations from retrieved context</h4>
+            <p>When a user enters preferences, the backend retrieves relevant book chunks and passes them into the LLM prompt. The model then generates a structured 5-book list grounded in the retrieved data.</p>
+          </div>
+
+          <div class="step">
+            <div class="n">04 · Frontend</div>
+            <h4>Turning outputs into a usable experience</h4>
+            <p>The Streamlit interface lets users control preferences like genre, mood, pace, length, and tropes. Results are returned as clean recommendation cards with explanations and estimated reading time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Key product decisions</p>
+        <h2>The decisions that made the app feel <em>less like a chatbot.</em></h2>
+
+        <div class="decisions">
+          <div class="decision">
+            <h4>Use RAG to reduce hallucinations.</h4>
+            <p>Instead of letting the model freely suggest books, I constrained recommendations to retrieved Goodreads content. This made outputs more grounded and reduced the risk of fabricated or irrelevant suggestions.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Return structured outputs.</h4>
+            <p>I designed the app to return a consistent 5-book list with explanations and estimated reading times. This made the experience easier to scan and reduced messy, inconsistent LLM formatting.</p>
+          </div>
+
+          <div class="decision">
+            <h4>Make explainability part of the UX.</h4>
+            <p>Each recommendation includes a short reason why it fits the user’s preferences. This turns the system from “here are some books” into “here is why these books match what you asked for.”</p>
+          </div>
+
+          <div class="decision">
+            <h4>Keep the architecture modular.</h4>
+            <p>I separated scraping, vectorstore creation, backend retrieval logic, and frontend rendering. This made it easier to debug and gives the project a cleaner path for future improvements like reranking or feedback loops.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Tech stack</p>
+        <h2>The system underneath.</h2>
+
+        <div class="process">
+          <div class="step">
+            <div class="n">Backend</div>
+            <h4>Python</h4>
+            <p>Used for the retrieval pipeline, LLM calls, post-processing, and app logic.</p>
+          </div>
+          <div class="step">
+            <div class="n">RAG</div>
+            <h4>FAISS + embeddings</h4>
+            <p>Stored embedded book content locally and retrieved relevant chunks using similarity search.</p>
+          </div>
+          <div class="step">
+            <div class="n">LLM</div>
+            <h4>OpenAI API</h4>
+            <p>Generated structured recommendations using retrieved book context and user preferences.</p>
+          </div>
+          <div class="step">
+            <div class="n">UI</div>
+            <h4>Streamlit</h4>
+            <p>Created an interactive interface with preference controls and chat-style history.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Challenge</p>
+        <h2>Relevance alone did not create a good recommendation list.</h2>
+        <p>One of the biggest things I noticed was that the most semantically similar results were not always the best user experience. Early outputs often recommended books that were technically relevant, but too similar to each other.</p>
+        <p>That made the app feel repetitive. It exposed a real recommendation-system tradeoff: maximizing similarity does not always maximize user satisfaction.</p>
+
+        <div class="decision" style="margin-top: 2rem;">
+          <h4>What I would improve next</h4>
+          <p>I would add diversity constraints, reranking, and a lightweight feedback loop where users can mark recommendations as “more like this,” “too slow,” or “not my vibe.” That would let the system learn from user reactions instead of treating every query as a fresh start.</p>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Impact</p>
+        <h2>What this project shows.</h2>
+        <p>Book Buddy helped me explore how LLM apps need more than a good prompt. The most important work was designing the system around the model: retrieval, constraints, structured output, and a user experience that makes the results easier to trust.</p>
+
+        <div class="outcomes">
+          <div class="outcome"><span class="big">RAG</span><span class="small">used to ground recommendations in real book data</span></div>
+          <div class="outcome"><span class="big">5</span><span class="small">structured book recommendations generated per user query</span></div>
+        </div>
+      </section>
+
+      <section class="cs-section">
+        <p class="sec-eyebrow">Learnings</p>
+        <h2>What I took away.</h2>
+        <p>This project shifted how I think about AI products. The goal is not just to make a model respond. The goal is to design the right system around the model so the output is useful, grounded, and understandable.</p>
+
+        <ul>
+          <li><b>LLM fluency can hide weak product quality.</b> A polished answer is not automatically a good recommendation.</li>
+          <li><b>Grounding improves trust.</b> RAG helped tie outputs to real source material instead of relying only on model memory.</li>
+          <li><b>Explainability is part of the product experience.</b> Users need to understand why something was recommended, not just what was recommended.</li>
+          <li><b>Recommendation systems need balance.</b> Relevance matters, but diversity, preference refinement, and feedback loops matter too.</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <section class="cs-footer">
+      <div class="wrap">
+        <h2>Thanks for reading</h2>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:s272sing@uwaterloo.ca">Message me</a>
+          <a class="btn" href="index.html#projects">Back to projects</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span>© Syra Singh, <b>2026</b></span>
+    </div>
+  </footer>
+
+  <script>
+    document.body.classList.add('has-js');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.cs-section, .stat-band, .pullquote, .cs-footer').forEach(el => {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  </script>
+
+</body>
+</html>
