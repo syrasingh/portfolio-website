@@ -56,7 +56,7 @@
     <section class="cs-hero">
       <div class="wrap">
         <p class="eyebrow">Case Study · AI Side Project · 2026</p>
-        <h1>Building an AI recommender that <em>doesn't just make things up.</em></h1>
+        <h1>Building an AI recomendation chatbot that <em>doesn't just make things up.</em></h1>
         <p class="sub">Book Buddy is a retrieval-grounded reading recommendation app that uses RAG over real book data to generate personalized, explainable book lists based on genre, mood, pace, length, and tropes.</p>
 
         <div class="tags">
@@ -181,7 +181,7 @@
 
           <div class="decision">
             <h4>Keep the architecture modular.</h4>
-            <p>I separated scraping, vectorstore creation, backend retrieval logic, and frontend rendering. This made it easier to debug and gives the project a cleaner path for future improvements like reranking or feedback loops.</p>
+            <p>I separated scraping, vectorstore creation, backend retrieval logic, and frontend rendering. This made it easier to debug and gives the project a cleaner path for future improvements like re-ranking or feedback loops.</p>
           </div>
         </div>
       </section>
@@ -222,7 +222,7 @@
 
         <div class="decision" style="margin-top: 2rem;">
           <h4>What I would improve next</h4>
-          <p>I would add diversity constraints, reranking, and a lightweight feedback loop where users can mark recommendations as “more like this,” “too slow,” or “not my vibe.” That would let the system learn from user reactions instead of treating every query as a fresh start.</p>
+          <p>I would add diversity constraints, re-ranking, and a lightweight feedback loop where users can mark recommendations as “more like this,” “too slow,” or “not my vibe.” That would let the system learn from user reactions instead of treating every query as a fresh start.</p>
         </div>
       </section>
 
@@ -230,12 +230,6 @@
         <p class="sec-eyebrow">Impact</p>
         <h2>What this project shows.</h2>
         <p>Book Buddy helped me explore how LLM apps need more than a good prompt. The most important work was designing the system around the model: retrieval, constraints, structured output, and a user experience that makes the results easier to trust.</p>
-
-        <div class="outcomes">
-          <div class="outcome"><span class="big">RAG</span><span class="small">used to ground recommendations in real book data</span></div>
-          <div class="outcome"><span class="big">5</span><span class="small">structured book recommendations generated per user query</span></div>
-        </div>
-      </section>
 
       <section class="cs-section">
         <p class="sec-eyebrow">Learnings</p>
@@ -250,14 +244,45 @@
         </ul>
       </section>
 
+      <section class="cs-section">
+        <p class="sec-eyebrow">Try it out</p>
+        <h2>Want to explore the project yourself?</h2>
+        <p>
+          You can check out the full codebase, retrieval pipeline, and Streamlit app on 
+          <a 
+            class="external" 
+            href="https://github.com/syrasingh/book-buddy-llm" 
+            target="_blank" 
+            rel="noopener"
+          >
+            GitHub
+          </a>.
+        </p>
+      </section>
+
     </div>
 
     <section class="cs-footer">
       <div class="wrap">
         <h2>Thanks for reading</h2>
+    
         <div class="cta-row">
-          <a class="btn primary" href="mailto:s272sing@uwaterloo.ca">Message me</a>
-          <a class="btn" href="index.html#projects">Back to projects</a>
+          <a class="btn primary" href="mailto:s272sing@uwaterloo.ca">
+            Message me
+          </a>
+    
+          <a class="btn" href="index.html#projects">
+            Back to projects
+          </a>
+    
+          <a 
+            class="btn" 
+            href="https://github.com/syrasingh/book-buddy-llm" 
+            target="_blank" 
+            rel="noopener"
+          >
+            View GitHub Repo ↗
+          </a>
         </div>
       </div>
     </section>
